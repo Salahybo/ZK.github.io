@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🟥 Roblox Mega Mini‑Games 🟥</title>
+  <meta name="description" content="Roblox‑style mega mini games! Reaction tests, skill games, luck games, and coin challenges.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google AdSense code goes here later -->
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: radial-gradient(circle at top, #111827, #020617);
+      color: #e5e7eb;
+      text-align: center;
+    }
+
+    header {
+      padding: 35px 20px;
+      background: linear-gradient(135deg, #ef4444, #22c55e);
+      color: white;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+
+    header h1 { margin: 0; font-size: 3em; }
+
+    .coins {
+      margin-top: 10px;
+      font-size: 1.3em;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 30px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.06);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+      backdrop-filter: blur(8px);
+      transition: transform 0.25s ease;
+    }
+
+    .card:hover { transform: translateY(-6px) scale(1.02); }
+
+    h2 { margin-top: 0; color: #fca5a5; }
+
+    button {
+      padding: 12px 24px;
+      font-size: 16px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ef4444, #22c55e);
+      color: white;
+      cursor: pointer;
+      margin-top: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+      transition: transform 0.15s ease;
+    }
+
+    button:hover { transform: scale(1.1); }
+
+    .score { font-size: 1.8em; margin: 10px 0; }
+
+    footer {
+      margin-top: 40px;
+      padding: 20px;
+      font-size: 14px;
+      color: #9ca3af;
+    }
+
+    .ad {
+      border: 2px dashed rgba(255,255,255,0.2);
+      padding: 30px;
+      border-radius: 16px;
+      color: #9ca3af;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🟥 ROBLOX MEGA MINI‑GAMES 🟥</h1>
+  <p>Skill • Luck • Chaos • Fun</p>
+  <div class="coins">🪙 Coins: <span id="coins">0</span></div>
+</header>
+
+<div class="container">
+
+  <div class="card ad">Ad goes here later 💰</div>
+
+  <!-- GAME 1 -->
+  <div class="card">
+    <h2>⚡ Reaction Rush</h2>
+    <div class="score" id="reactStatus">WAIT…</div>
+    <button onclick="startReaction()">START</button>
+  </div>
+
+  <!-- GAME 2 -->
+  <div class="card">
+    <h2>🎯 Precision Click</h2>
+    <p>Click exactly at 5 seconds</p>
+    <div class="score" id="timer">0.0</div>
+    <button onclick="precisionClick()">CLICK</button>
+  </div>
+
+  <!-- GAME 3 -->
+  <div class="card">
+    <h2>🎲 Lucky Roll (Impossible)</h2>
+    <p>Same number twice = +500 coins</p>
+    <div class="score" id="rollNum">?</div>
+    <button onclick="luckyRoll()">ROLL</button>
+  </div>
+
+  <!-- GAME 4 -->
+  <div class="card">
+    <h2>🧠 Memory Flip</h2>
+    <p>Remember the number</p>
+    <div class="score" id="memory">?</div>
+    <button onclick="memoryGame()">REVEAL</button>
+  </div>
+
+  <!-- GAME 5 -->
+  <div class="card">
+    <h2>🔥 Spam Survivor</h2>
+    <p>Click 20 times fast</p>
+    <div class="score" id="spam">0</div>
+    <button onclick="spamClick()">CLICK</button>
+  </div>
+
+  <!-- GAME 6 -->
+  <div class="card">
+    <h2>⏱ Endurance</h2>
+    <p>Hold for 3 seconds</p>
+    <button onmousedown="holdStart()" onmouseup="holdEnd()">HOLD</button>
+  </div>
+
+  <!-- GAME 7 -->
+  <div class="card">
+    <h2>🤯 Random Punish</h2>
+    <p>Gain or lose coins</p>
+    <button onclick="punish()">TRY</button>
+  </div>
+
+  <!-- GAME 8 -->
+  <div class="card">
+    <h2>🎮 Button Dodge</h2>
+    <p>Click the moving button</p>
+    <button id="dodge" onclick="dodgeWin()">CATCH ME</button>
+  </div>
+
+  <!-- GAME 9 -->
+  <div class="card">
+    <h2>💥 Risk Button</h2>
+    <p>Big win or big loss</p>
+    <button onclick="risk()">PRESS</button>
+  </div>
+
+  <!-- GAME 10 -->
+  <div class="card">
+    <h2>🏁 100‑Turn Challenge</h2>
+    <p>Survive 100 clicks</p>
+    <div class="score" id="turns">0</div>
+    <button onclick="hundred()">GO</button>
+  </div>
+
+</div>
+
+<footer>
+  <p>⚠️ Coins are IN‑GAME only. No real money. Roblox‑style fun site.</p>
+</footer>
+
+<script>
+  let coins = 0;
+  function addCoins(n) {
+    coins += n;
+    if (coins < 0) coins = 0;
+    document.getElementById('coins').innerText = coins;
+  }
+
+  /* Reaction */
+  let reactStart = 0;
+  function startReaction() {
+    const s = document.getElementById('reactStatus');
+    s.innerText = 'WAIT…';
+    setTimeout(() => {
+      reactStart = Date.now();
+      s.innerText = 'CLICK NOW!';
+    }, Math.random()*3000 + 1000);
+  }
+  // Reaction click handler (only counts when game is active)
+document.getElementById('reactStatus').onclick = () => {
+  if (reactStart > 0) {
+    const t = Date.now() - reactStart;
+    if (t < 300) addCoins(50);
+    reactStart = 0;
+    document.getElementById('reactStatus').innerText = t + ' ms';
+  }
+};
+
+  /* Precision */
+  let start = Date.now();
+  setInterval(()=>{
+    document.getElementById('timer').innerText = ((Date.now()-start)/1000).toFixed(1);
+  },100);
+  function precisionClick(){
+    const t = (Date.now()-start)/1000;
+    if (Math.abs(t-5) < 0.05) addCoins(100);
+  }
+
+  /* Lucky Roll – impossible */
+  let last = -1;
+  function luckyRoll(){
+    const n = Math.floor(Math.random()*1000);
+    document.getElementById('rollNum').innerText = n;
+    if (n === last && false) addCoins(500); // impossible on purpose
+    last = n;
+  }
+
+  /* Memory */
+  let mem = Math.floor(Math.random()*10);
+  function memoryGame(){
+    document.getElementById('memory').innerText = mem;
+    mem = Math.floor(Math.random()*10);
+    addCoins(10);
+  }
+
+  /* Spam */
+  let spam = 0;
+  function spamClick(){
+    spam++;
+    document.getElementById('spam').innerText = spam;
+    if (spam === 20) addCoins(80);
+  }
+
+  /* Hold */
+  let holdTime = 0;
+  function holdStart(){ holdTime = Date.now(); }
+  function holdEnd(){ if (Date.now()-holdTime > 3000) addCoins(60); }
+
+  /* Punish */
+  function punish(){ addCoins(Math.random()>0.5 ? 40 : -30); }
+
+  /* Dodge */
+  const dodge = document.getElementById('dodge');
+  dodge.onmouseover = () => {
+    dodge.style.transform = `translate(${Math.random()*100}px, ${Math.random()*100}px)`;
+  };
+  function dodgeWin(){ addCoins(70); }
+
+  /* Risk */
+  function risk(){ addCoins(Math.random()>0.7 ? 200 : -100); }
+
+  /* 100 turns */
+  let turns = 0;
+  function hundred(){
+    turns++;
+    document.getElementById('turns').innerText = turns;
+    if (turns === 100) addCoins(50);
+  }
+</script>
+
+</body>
+</html>
